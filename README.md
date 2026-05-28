@@ -2,7 +2,7 @@
 
 > **每位员工都拥有一位 AI 代表，代表之间互相协作，让人不必亲自沟通。**
 
-`#AttraX_Spring_Hackathon`
+`#BEYOND HACK DAY`
 
 Firefly 是面向 20-200 人外贸和国内电商组织的协同 AI 操作系统。它给公司里的每一个员工配一个专属 AI agent，agent 之间通过 Google A2A 协议横向通信，每个跨人决策都有人类审批闭环（HITL）——AI 提议，人决定。
 
