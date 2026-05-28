@@ -1,0 +1,78 @@
+mode: completed-merge
+batch: single
+current_phase: 12.5-resolved
+last_updated: 2026-05-24T08:30:00Z
+
+gates_passed:
+  - PRD-Gate-1 (Phase 2)
+  - Morning-Review-Gate-2 (Phase 12.5)  # 2026-05-24 ✅ merge
+
+gates_pending: []
+
+red_lines_resolved:
+  - R2-soft → resolved (5 must-fix 全部 owner + ETA committed, 详 12.5-morning-review-RESOLVED §1 第 2 步)
+
+red_lines_triggered: []
+
+incremental_followup:
+  status: in_progress
+  scope:
+    - ②营销总监 Agent +2 P0 Skill (市场洞察 L4 + 全网爆款 L5)
+    - ③AI 中控 Agent 补齐 (字段完整性检查 L1 + 工单生成 L1)
+  patch_strategy: B (直接 patch history + patched-2026-05-24 标记)
+  morning_handoff: 2026-05-24-FINAL-MORNING-HANDOFF.md (待写)
+
+adr_accepted:
+  - ADR-001 (5 角色 = system role + employee.title 双层)
+  - ADR-002 (任务卡 = task + sopRun, W1 Day 0 verify schema)
+  - ADR-003 (API = {data}/{error})
+  - ADR-004 (A2A event 复用 21 types)
+  - ADR-005 (Skills = DB + markdown body)
+  - ADR-006 (业务规则 = business_rules 表 + Skill body 引用)
+  - ADR-007 (LLM = sonnet-4.6 统一)
+
+phases_completed:
+  - 0: intake
+  - 1: clarified-requirement
+  - 1.5: user-research
+  - 2: PRD-draft
+  - 2.5: brainstorm (selected plan C - 3 workspaces)
+  - 3: impact-analysis
+  - 4: architecture (R1 passed, no red lines)
+  - 4.5: API-design
+  - 5a: UX-design
+  - 5b: UI-spec
+  - 5.9: compress (INDEX + RULES)
+  - 6: task-breakdown (~45 tasks across W1-W8)
+  - 7: implementation (plan-only per AUTO-005)
+  - 8: tech-debt-audit (9 dims, 4 fix-fast items)
+  - 9: review-triple (5 must-fix + 4 should-fix; R2 soft-triggered)
+  - 10: verify-five-layers (L1/L2/L5 ✅, L3/L4 PENDING-IMPL)
+  - 10.5: user-acceptance (5 journey plan + e2e spec)
+  - 11: release-notes (draft, W8 实测后填实)
+  - 11.5: sync-report (0 ERROR, 1 WARN, R4 not triggered)
+  - 12: release-plan (real git ops 等关卡 2 后)
+
+phases_in_progress:
+  - 12.5: morning-review (⛳ PM Gate 2 PENDING)
+
+phases_pending:
+  - 4.5: API-design (R1 sub-check)
+  - 5a: UX-design
+  - 5b: UI-spec
+  - 5.9: compress (INDEX + RULES)
+  - 6: task-breakdown
+  - 7: implementation (paused - see AUTO-005)
+  - 8: tech-debt
+  - 9: review-triple
+  - 10: verify-five-layers (R3 checkpoint)
+  - 10.5: user-acceptance
+  - 11: release-notes
+  - 11.5: drift-detection
+  - 12: git-release
+
+autonomous_decisions_count: 5
+
+karpathy_4_self_check_per_phase: true
+r4_3_dimensions_per_phase: true
+gan_engine_mode: light (self-check 7 redlines, no spawned reviewer)

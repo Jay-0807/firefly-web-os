@@ -1,0 +1,32 @@
+pipeline:
+  mode: auto
+
+gates: {}
+
+sleep_mode: true
+
+ralph_loop:
+  max_iterations: 50
+  completion_promise: "AUTODEV PIPELINE COMPLETE"
+
+phases:
+  ideation:
+    max_iterations: 2
+  ui_ux:
+    include_wireframes: true
+  api:
+    include_schemas: true
+  planning:
+    execution_style: auto
+  frontend:
+    stack: "nextjs"
+    ui_library: "shadcn"
+    css: "tailwind"
+  development:
+    use_worktree: false
+    branch_pattern: "autodev/{topic-slug}"
+  delivery:
+    default_action: keep
+
+deployment:
+  auto_deploy: false

@@ -1,0 +1,117 @@
+{
+  "version": 2,
+  "generatedAt": "2026-04-25T10:03:49.353Z",
+  "style_reference_seed": "2866ca4f-895d-4acc-af34-e061b767855e",
+  "characters": [
+    {
+      "id": "ceo",
+      "character_id": "2866ca4f-895d-4acc-af34-e061b767855e",
+      "has_walk": true,
+      "has_idle": true
+    },
+    {
+      "id": "coo",
+      "character_id": "90d6b48f-79b3-49d4-bb9b-dd42b3eddc80",
+      "has_walk": true,
+      "has_idle": true
+    },
+    {
+      "id": "ops",
+      "character_id": "e12b7b85-151b-409a-bd0a-703f13f6fe13",
+      "has_walk": true,
+      "has_idle": true
+    },
+    {
+      "id": "pm",
+      "character_id": "6ea5b633-87c9-4afb-a9bb-2ba1502d2e68",
+      "has_walk": true,
+      "has_idle": true
+    },
+    {
+      "id": "designer",
+      "character_id": "43832c49-1875-4e73-b5f2-f1ea5c6df9ed",
+      "has_walk": true,
+      "has_idle": true
+    },
+    {
+      "id": "cto",
+      "character_id": "f70de1f0-1d65-4728-9ea0-9d1183e3fb77",
+      "has_walk": true,
+      "has_idle": true
+    },
+    {
+      "id": "engineer",
+      "character_id": "90839f68-2169-4ee7-80a7-b383f3e350e1",
+      "has_walk": true,
+      "has_idle": true
+    },
+    {
+      "id": "marketer",
+      "character_id": "c38ea2f6-ae3c-4d68-bc87-c2f1fe6d6854",
+      "has_walk": true,
+      "has_idle": true
+    },
+    {
+      "id": "service",
+      "character_id": "48d8b75b-27ab-4d50-a24a-f60e67bc1186",
+      "has_walk": true,
+      "has_idle": true
+    },
+    {
+      "id": "warehouse",
+      "character_id": "c67a7a3e-7e0b-46e0-8167-91e829207037",
+      "has_walk": true,
+      "has_idle": true
+    }
+  ],
+  "departments": [
+    {
+      "id": "operations",
+      "slug": "operations",
+      "tileset": null,
+      "objects": []
+    },
+    {
+      "id": "product",
+      "slug": "product",
+      "tileset": null,
+      "objects": []
+    },
+    {
+      "id": "tech",
+      "slug": "tech",
+      "tileset": null,
+      "objects": []
+    },
+    {
+      "id": "marketing",
+      "slug": "marketing",
+      "tileset": null,
+      "objects": []
+    },
+    {
+      "id": "service",
+      "slug": "service",
+      "tileset": null,
+      "objects": []
+    },
+    {
+      "id": "warehouse",
+      "slug": "warehouse",
+      "tileset": null,
+      "objects": []
+    }
+  ],
+  "fixed_rooms": [
+    {
+      "id": "ceo_office",
+      "tileset": null,
+      "objects": []
+    },
+    {
+      "id": "meeting_room",
+      "tileset": null,
+      "objects": []
+    }
+  ]
+}

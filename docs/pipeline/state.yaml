@@ -1,0 +1,40 @@
+topic: "Firefly 剧场演示模块（OrgNeuralMesh 子模块）"
+topic_slug: "firefly-theater"
+status: in_progress
+current_phase: 5
+paused_at_gate: null
+started_at: "2026-04-25T00:00:00Z"
+completed_at: null
+phases:
+  1: { name: ideation, status: completed, started_at: "2026-04-25T12:00:00Z", completed_at: "2026-04-25T12:10:00Z", output: "docs/plans/2026-04-25-firefly-theater-ideation.md", error: null, retries: 0 }
+  2: { name: product-spec, status: completed, started_at: "2026-04-25T12:10:00Z", completed_at: "2026-04-25T12:40:00Z", output: "docs/plans/2026-04-25-firefly-theater-design.md", error: null, retries: 0 }
+  3: { name: ui-ux, status: completed, started_at: "2026-04-25T12:40:00Z", completed_at: "2026-04-25T12:55:00Z", output: "docs/plans/2026-04-25-firefly-theater-ui.md", error: null, retries: 0 }
+  4: { name: api, status: completed, started_at: "2026-04-25T12:55:00Z", completed_at: "2026-04-25T13:10:00Z", output: "docs/plans/2026-04-25-firefly-theater-api.md", error: null, retries: 0 }
+  5: { name: planning, status: in_progress, started_at: "2026-04-25T13:10:00Z", completed_at: null, output: null, error: null, retries: 0 }
+  6: { name: development, status: partial, started_at: "2026-04-25T13:20:00Z", completed_at: null, output: "M0-M5 完成; M6-M9 已写计划但未实现", error: null, retries: 0 }
+  7: { name: verification, status: pending, started_at: null, completed_at: null, output: null, error: null, retries: 0 }
+  8: { name: delivery, status: pending, started_at: null, completed_at: null, output: null, error: null, retries: 0 }
+gate_history: []
+context:
+  parent_project: "OrgNeuralMesh (main pipeline completed 2026-04-24)"
+  input_documents:
+    - "会话 brainstorm 沉淀（v3 需求总结，前几轮对话）"
+    - "docs/plans/2026-04-24-org-neural-mesh-*（父平台设计文档）"
+    - "web/app/theater-demo/（已验证的最小 Phaser demo）"
+  user_constraints:
+    - "视觉精美是最高优先级（评委展示）"
+    - "中文 UI"
+    - "纯 Web Next.js（不做桌面版）"
+    - "--sleep 模式：授权持续开发不打断"
+    - "禁止静默 fallback / 占位 / 降阶（CLAUDE.md 强约束）"
+    - "全部素材用 PixelLab MCP 或 REST API 生成（不用 LimeZu）"
+  product_codename: "Firefly（萤火虫）"
+  product_tagline: "评委一眼惊艳的 AI 组织可视化剧场"
+  decided_architecture:
+    engine: "Phaser 4 (already installed)"
+    framework: "Next.js 16 + React 19 + TypeScript"
+    physics: "Arcade Physics"
+    pathfinding: "EasyStar.js (to install)"
+    art_pipeline: "PixelLab via REST API or MCP"
+    integration: "β bidirectional with main OrgNeuralMesh platform"
+  dev_mode: "sleep (Ralph Loop, no stops)"

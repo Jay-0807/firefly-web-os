@@ -1,0 +1,44 @@
+# Dependencies
+**/node_modules/
+**/.pnpm-store/
+
+# Build output
+**/.next/
+**/dist/
+**/build/
+**/.turbo/
+**/.vercel/
+**/*.tsbuildinfo
+
+# Environment / secrets — never commit
+**/.env
+**/.env.local
+**/.env.*.local
+*.pem
+*.key
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Claude Code local state (per-machine)
+.claude/
+
+# Test / coverage
+**/coverage/
+**/.nyc_output/
+
+# Misc
+*.swp
+
+# Overnight loop completion markers (cleanup 2026-05-19)
+.batch-*-all-done

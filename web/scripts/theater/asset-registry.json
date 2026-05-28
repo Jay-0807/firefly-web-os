@@ -1,0 +1,54 @@
+{
+  "_comment": "iter v3 资产注册表：以整张房间背景图 + corridor 纹理为主，角色/家具沿用",
+  "cursors": {
+    "whip-idle": "10a2096f-9bea-4729-b0be-b624619a98ef",
+    "whip-active": "96b2dd5c-b020-4bb0-affd-b61cf82e7635"
+  },
+  "room_backgrounds": {
+    "_comment": "v3.4 final: 5 rooms reverted to v3.2 (CEO/meeting/product/tech/marketing) + operations v3.1 + warehouse v3.3b + service v3.4",
+    "ceo_office": "0cd584bc-04f3-49c9-b331-251e78243b92",
+    "meeting_room": "7a8435a7-188d-42f4-af10-e6d761aff58e",
+    "operations": "2ae0a519-ab11-40c5-9e92-3a7f77458cb8",
+    "product": "1084bdd8-cfb3-4d95-b222-7f5f9f3fd5c6",
+    "tech": "ea5369c3-239b-420b-a8a0-8eb4f8cd12f0",
+    "marketing": "7eb7b566-bbfe-4e54-8160-3d641f087d93",
+    "service": "8049f319-c502-42df-836e-26528afc8a5e",
+    "warehouse": "1ca273c2-38e9-4c85-8279-d0fa174e7801",
+    "_v3.2_replaced_uneven_aspect": {
+      "ceo_office": "0cd584bc-04f3-49c9-b331-251e78243b92",
+      "meeting_room": "7a8435a7-188d-42f4-af10-e6d761aff58e",
+      "operations_v3.1": "2ae0a519-ab11-40c5-9e92-3a7f77458cb8",
+      "product": "1084bdd8-cfb3-4d95-b222-7f5f9f3fd5c6",
+      "tech": "ea5369c3-239b-420b-a8a0-8eb4f8cd12f0",
+      "marketing": "7eb7b566-bbfe-4e54-8160-3d641f087d93",
+      "service": "d8f20b75-e972-4606-bf4d-24901f79cb38",
+      "warehouse": "a3ed24dd-f8c4-4788-89ff-f723c305f9ae"
+    },
+    "_v3.1_replaced": {
+      "ceo_office": "d2204fda-a810-464b-b8d1-cfa9ee4390a2",
+      "meeting_room": "4943643e-d20c-41e9-beea-9bfcebe973a3",
+      "product": "d230ed7d-11e9-4aee-8bff-a7bf58626b82",
+      "tech": "0e25853d-bbba-4a5c-ac8a-5d733d1a4ee3",
+      "service": "e18ddfbe-58a8-45bb-9316-517479c8d718",
+      "warehouse": "3070002e-dd1f-42ec-9257-1a3c41d2fe3e"
+    }
+  },
+  "corridor_floor": "afa3cd70-419f-410e-8f28-caeb2770c9c1",
+  "objects": {
+    "ceo_office__mahogany_desk": "a81497ec-fd5d-437c-aca3-dcffe5f82a23",
+    "meeting_room__conference_table": "4e4d0694-169d-4c1c-a702-f6423e878f48",
+    "operations__dual_monitor_desk": "c6db24dd-0b7b-4394-b8d0-7826db124c89",
+    "product__sketch_table": "46710bb7-00fa-4a6d-aef3-617f6e99e660",
+    "tech__dual_ultrawide_setup": "e143a681-9d95-49d5-b072-f5e223faf8d4",
+    "marketing__mood_board": "c818ce6f-fcf4-4195-98f9-e71955b5e51e",
+    "service__service_desk_call": "126c1952-ae24-4edb-a3a6-0192d50a1ba1",
+    "warehouse__cardboard_box_stack": "4a69c7e4-a4e5-42a6-ad82-4a17d06c6c4b"
+  },
+  "_deprecated_v2": {
+    "_note": "v2 floor/wall/hallway tilesets 已弃用，但磁盘文件保留作 backup",
+    "floor_tilesets": "see git history",
+    "wall_tilesets": { "generic_wall": "89f7dfda-c0a1-489c-8545-6eb24fa92b2b" },
+    "hallway_tileset_v1": "41589f04-3ab8-4f3b-a108-1f4a2f39ac7d",
+    "hallway_tileset_v2": "f6366460-bbee-4394-a5be-343f4502dc11"
+  }
+}

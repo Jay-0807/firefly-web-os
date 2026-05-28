@@ -1,0 +1,304 @@
+/* Firefly 剧场专用 design tokens — scope 在 .theater-root */
+
+.theater-root {
+  /* 剧场夜色基调，让荧光更显眼 */
+  --theater-bg-deepest: #0d0c0a;
+  --theater-bg-panel: #1a1814;
+  --theater-bg-elevated: #241f18;
+  --theater-bg-hover: #2c261d;
+  --theater-ink: #f4f3ee;
+  --theater-ink-muted: #8a847a;
+  --theater-ink-faint: #5a5550;
+  --theater-border: #2f2a22;
+  --theater-border-strong: #4a4238;
+
+  /* 品牌 accent */
+  --theater-accent: #d97757;
+  --theater-accent-hover: #c15f3c;
+  --theater-accent-glow: rgba(217, 119, 87, 0.25);
+
+  /* 荧光色（屁股发光映射） */
+  --theater-glow-idle: transparent;
+  --theater-glow-working: #f4c430;
+  --theater-glow-discussing: #9be564;
+  --theater-glow-overloaded: #ef4444;
+
+  /* 功能色 */
+  --theater-success: #66b58a;
+  --theater-warning: #d4a74a;
+  --theater-error: #c94f4f;
+
+  /* 字号 */
+  --theater-text-xs: 11px;
+  --theater-text-sm: 12px;
+  --theater-text-base: 13px;
+  --theater-text-md: 15px;
+  --theater-text-lg: 17px;
+  --theater-text-xl: 20px;
+
+  /* 圆角 */
+  --theater-radius-sm: 2px;
+  --theater-radius-md: 4px;
+  --theater-radius-lg: 6px;
+
+  /* 阴影 */
+  --theater-shadow-sm: 0 2px 0 rgba(0, 0, 0, 0.4);
+  --theater-shadow-md: 0 4px 0 rgba(0, 0, 0, 0.5);
+
+  /* 字体 */
+  --theater-font-ui: 'Inter', 'Noto Sans SC', system-ui, sans-serif;
+  --theater-font-dialogue: 'JetBrains Mono', 'Noto Sans SC', monospace;
+
+  /* 整体 reset */
+  position: fixed;
+  inset: 0;
+  background: var(--theater-bg-deepest);
+  color: var(--theater-ink);
+  font-family: var(--theater-font-ui);
+  font-size: var(--theater-text-base);
+  overflow: hidden;
+  user-select: none;
+}
+
+.theater-root * {
+  box-sizing: border-box;
+}
+
+.theater-root canvas {
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+}
+
+/* 鞭子模式光标（PNG 已 2× 放大到 64×64，hotspot 同步 ×2 = 8） */
+.theater-root.whip-mode {
+  cursor: url('/theater/cursors/whip-idle.png') 8 8, auto;
+}
+
+.theater-root.whip-mode .can-be-whipped {
+  cursor: url('/theater/cursors/whip-active.png') 8 8, auto;
+}
+
+/* 挥打 3 帧动画(每帧 60ms = 180ms 总长):
+   .whip-strike-1 (windup) → .whip-strike-2 (mid) → .whip-strike-3 (crack) → 还原 idle */
+.theater-root.whip-mode.whip-strike-1,
+.theater-root.whip-mode.whip-strike-1 * {
+  cursor: url('/theater/cursors/whip-strike-1.png') 8 8, auto !important;
+}
+.theater-root.whip-mode.whip-strike-2,
+.theater-root.whip-mode.whip-strike-2 * {
+  cursor: url('/theater/cursors/whip-strike-2.png') 8 8, auto !important;
+}
+.theater-root.whip-mode.whip-strike-3,
+.theater-root.whip-mode.whip-strike-3 * {
+  cursor: url('/theater/cursors/whip-strike-3.png') 8 8, auto !important;
+}
+
+/* 鞭打打击动画 */
+@keyframes whip-snap {
+  0% { transform: scale(1); }
+  20% { transform: scale(1.15) rotate(-3deg); }
+  60% { transform: scale(0.95) rotate(2deg); }
+  100% { transform: scale(1); }
+}
+
+.whip-snap-effect {
+  animation: whip-snap 200ms ease-out;
+}
+
+/* 像素风边框 - 用于面板和卡片 */
+.theater-pixel-border {
+  border: 2px solid var(--theater-border);
+  background: var(--theater-bg-panel);
+  border-radius: var(--theater-radius-sm);
+}
+
+/* shell 三列布局 */
+.theater-shell {
+  display: grid;
+  grid-template-rows: 36px 1fr;
+  grid-template-columns: 260px 1fr 320px;
+  grid-template-areas:
+    'header header header'
+    'left center right';
+  height: 100vh;
+  width: 100vw;
+}
+
+.theater-shell.left-collapsed {
+  grid-template-columns: 52px 1fr 320px;
+}
+.theater-shell.right-collapsed {
+  grid-template-columns: 260px 1fr 52px;
+}
+.theater-shell.both-collapsed {
+  grid-template-columns: 52px 1fr 52px;
+}
+
+.theater-header {
+  grid-area: header;
+  background: var(--theater-bg-panel);
+  border-bottom: 1px solid var(--theater-border);
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  gap: 12px;
+  font-size: var(--theater-text-sm);
+}
+
+.theater-left {
+  grid-area: left;
+  background: var(--theater-bg-panel);
+  border-right: 1px solid var(--theater-border);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.theater-center {
+  grid-area: center;
+  background: var(--theater-bg-deepest);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.theater-right {
+  grid-area: right;
+  background: var(--theater-bg-panel);
+  border-left: 1px solid var(--theater-border);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 底部对话框 */
+.theater-dialogue-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 140px;
+  background: var(--theater-bg-elevated);
+  border-top: 2px solid var(--theater-accent);
+  display: flex;
+  padding: 14px;
+  gap: 14px;
+  font-family: var(--theater-font-dialogue);
+  font-size: var(--theater-text-lg);
+  z-index: 10;
+}
+
+.theater-dialogue-avatar {
+  width: 48px;
+  height: 48px;
+  background: var(--theater-bg-deepest);
+  border: 2px solid var(--theater-border);
+  border-radius: var(--theater-radius-sm);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.theater-dialogue-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.theater-dialogue-name {
+  color: var(--theater-accent);
+  font-weight: 600;
+  font-size: var(--theater-text-md);
+}
+
+.theater-dialogue-text {
+  flex: 1;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.theater-dialogue-indicator {
+  align-self: flex-end;
+  color: var(--theater-ink-muted);
+  font-size: var(--theater-text-xs);
+}
+
+/* 鞭策横幅 — 底部 60px 高条，DialogueBox 不开时显示最近一条 nudge */
+.theater-nudge-banner {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 56px;
+  background: var(--theater-bg-elevated);
+  border-top: 2px solid var(--theater-accent);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 18px;
+  font-family: var(--theater-font-dialogue);
+  font-size: var(--theater-text-lg);
+  color: var(--theater-ink);
+  z-index: 9;
+}
+
+.theater-nudge-banner-text {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 任务卡片 */
+.theater-task-card {
+  border-left: 2px solid transparent;
+  padding: 10px 12px;
+  background: var(--theater-bg-elevated);
+  border-radius: var(--theater-radius-sm);
+  margin-bottom: 6px;
+  cursor: pointer;
+  transition: border-color 100ms ease, background 100ms ease;
+}
+
+.theater-task-card:hover {
+  border-left-color: var(--theater-accent);
+  background: var(--theater-bg-hover);
+}
+
+/* 会话条目 */
+.theater-conversation-item {
+  padding: 10px 12px;
+  background: var(--theater-bg-elevated);
+  border-radius: var(--theater-radius-sm);
+  margin-bottom: 6px;
+  cursor: pointer;
+  transition: background 100ms ease;
+}
+
+.theater-conversation-item:hover {
+  background: var(--theater-bg-hover);
+}
+
+/* 不支持的屏幕 */
+.theater-unsupported {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  background: var(--theater-bg-deepest);
+  color: var(--theater-ink);
+  font-size: var(--theater-text-md);
+  text-align: center;
+  padding: 40px;
+}
+
+/* 全屏支持 */
+.theater-root:fullscreen {
+  width: 100vw;
+  height: 100vh;
+}

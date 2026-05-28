@@ -1,0 +1,16 @@
+{
+  "_comment": "PixelLab character_id registry. Locked-in references for downstream animation generation and asset path mapping.",
+  "style_reference_seed": "2866ca4f-895d-4acc-af34-e061b767855e",
+  "characters": {
+    "ceo": "2866ca4f-895d-4acc-af34-e061b767855e",
+    "coo": "90d6b48f-79b3-49d4-bb9b-dd42b3eddc80",
+    "ops": "e12b7b85-151b-409a-bd0a-703f13f6fe13",
+    "pm": "6ea5b633-87c9-4afb-a9bb-2ba1502d2e68",
+    "designer": "43832c49-1875-4e73-b5f2-f1ea5c6df9ed",
+    "cto": "f70de1f0-1d65-4728-9ea0-9d1183e3fb77",
+    "engineer": "90839f68-2169-4ee7-80a7-b383f3e350e1",
+    "marketer": "c38ea2f6-ae3c-4d68-bc87-c2f1fe6d6854",
+    "service": "48d8b75b-27ab-4d50-a24a-f60e67bc1186",
+    "warehouse": "c67a7a3e-7e0b-46e0-8167-91e829207037"
+  }
+}

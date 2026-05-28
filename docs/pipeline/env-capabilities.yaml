@@ -1,0 +1,68 @@
+probed_at: "2026-04-25T00:00:00Z"
+platform: "win32"
+
+tools:
+  node:
+    available: true
+    version: "v24.13.0"
+    evidence: "node --version exit 0"
+  pnpm:
+    available: true
+    version: "10.30.3"
+    evidence: "pnpm --version exit 0"
+  npm:
+    available: true
+    version: "11.6.2"
+    evidence: "npm --version exit 0"
+  bun:
+    available: true
+    version: "1.3.11"
+    evidence: "bun --version exit 0"
+  python:
+    available: false
+    evidence: "python: command not found"
+    note: "项目为 TS/JS 栈，不依赖 python；scripts 目录里若有 .py 文件需重写为 .ts 或 .mjs"
+  uv:
+    available: true
+    version: "0.11.7"
+  git:
+    available: true
+    version: "2.52.0.windows.1"
+    in_git_repo: true
+    evidence: "git rev-parse --is-inside-work-tree returned 'true'"
+  psql:
+    available: false
+    evidence: "which psql: no psql in PATH"
+    note: "项目使用 Neon serverless driver（@neondatabase/serverless），不需要本地 psql 客户端"
+  pg_isready:
+    available: false
+    evidence: "pg_isready: command not found"
+  docker:
+    available: true
+    version: "29.2.1"
+  vercel_cli:
+    available: true
+    version: "50.35.0"
+  gh_cli:
+    available: true
+    version: "2.87.0"
+
+project_specific:
+  phaser:
+    available: true
+    version: "^4.0.0"
+    evidence: "web/package.json dependencies"
+  pixellab_mcp:
+    available: true
+    evidence: "~/.claude.json mcpServers.pixellab configured with Bearer token"
+    note: "需重启 Claude Code 后在对话里才能直接调用 pixellab 工具；当前会话尚未加载该 MCP server"
+  nextjs_dev_server:
+    available: true
+    evidence: "localhost:3000 returned HTTP 200 on /theater-demo"
+  pixellab_tools_loaded_this_session:
+    available: true
+    evidence: "系统提示列出 mcp__pixellab__create_character/animate_character/create_topdown_tileset/create_map_object 等工具；对话中可直接调用"
+    note: "【已加载】autodev 流水线可直接调用 PixelLab 生成角色/动画/tileset/map_object。风格锁定策略：首个角色 free-form 生成后，将其作为 style reference 给后续 9 个角色。"
+
+# 重要：能力并非必须全部齐备——项目可能根本用不到某些工具。
+# 但凡声明"因为缺 X 所以跳过 Y"都必须对应到 available=false 的具体条目。

@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <title>Floor Diamond Editor — 手动调地板菱形</title>
+  <style>
+    body { margin: 0; padding: 16px; background: #1a1a1a; color: #eee; font-family: ui-sans-serif, system-ui; }
+    h1 { font-size: 16px; margin: 0 0 12px 0; }
+    .row { display: flex; gap: 16px; align-items: flex-start; }
+    .left { flex: 0 0 auto; }
+    .right { flex: 1; min-width: 0; }
+    select { background: #222; color: #eee; padding: 6px 10px; border: 1px solid #444; border-radius: 4px; font-size: 13px; }
+    .stage { position: relative; display: inline-block; background: #000; border: 1px solid #444; }
+    .stage img { display: block; image-rendering: pixelated; }
+    .handle { position: absolute; width: 12px; height: 12px; background: #00ffff; border: 1px solid #000; border-radius: 50%; cursor: grab; transform: translate(-50%, -50%); z-index: 5; }
+    .handle.bottom { background: #ffaa00; }
+    .handle:active { cursor: grabbing; }
+    .diamond-svg { position: absolute; top: 0; left: 0; pointer-events: none; z-index: 4; }
+    .controls { font-size: 12px; line-height: 1.6; }
+    .controls label { display: block; }
+    .controls input { background: #222; color: #eee; border: 1px solid #444; padding: 3px 6px; width: 70px; font-family: ui-monospace, monospace; }
+    pre { background: #0a0a0a; padding: 10px; border-radius: 4px; max-height: 300px; overflow: auto; font-size: 11px; }
+    button { background: #2c5282; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 12px; margin-right: 6px; }
+    button:hover { background: #3a6ba8; }
+    .legend { font-size: 11px; color: #aaa; margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <h1>Floor Diamond Editor</h1>
+  <p style="font-size: 12px; color: #aaa; margin: 0 0 12px 0;">
+    选房间 → 拖蓝色 4 个手柄(top/right/bottom/left) → 复制 JSON 替换 <code>web/scripts/theater/floor-diamonds.json</code>
+  </p>
+  <div class="row">
+    <div class="left">
+      <select id="room-select"></select>
+      <div style="margin: 8px 0;">
+        <button id="reset-btn">重置为当前 JSON</button>
+        <button id="copy-btn">复制 JSON</button>
+      </div>
+      <div class="stage" id="stage">
+        <img id="img" alt="room">
+        <svg class="diamond-svg" id="svg"></svg>
+        <div class="handle" id="h-top" data-key="top"></div>
+        <div class="handle" id="h-right" data-key="right"></div>
+        <div class="handle bottom" id="h-bottom" data-key="bottom"></div>
+        <div class="handle" id="h-left" data-key="left"></div>
+      </div>
+      <div class="legend">
+        蓝点 = top/right/left 顶点（决定 hw/hh）<br>
+        橙点 = bottom 顶点（地板最前点）<br>
+        菱形要包住所有"地板可走"的像素，不要含背墙
+      </div>
+    </div>
+    <div class="right">
+      <div class="controls">
+        <label>cx <input id="in-cx" type="number" step="0.001"></label>
+        <label>cy <input id="in-cy" type="number" step="0.001"></label>
+        <label>hw <input id="in-hw" type="number" step="0.001"></label>
+        <label>hh <input id="in-hh" type="number" step="0.001"></label>
+      </div>
+      <h3 style="font-size: 13px; margin: 14px 0 6px 0;">完整 JSON 输出</h3>
+      <pre id="json-out"></pre>
+    </div>
+  </div>
+  <script>
+    const ROOMS = ['ceo_office', 'meeting_room', 'operations', 'marketing', 'tech', 'service', 'product', 'warehouse'];
+    let json = {}; // 完整 floor-diamonds.json
+    let cur = 'ceo_office';
+    let imgW = 256, imgH = 256;
+
+    const $ = (id) => document.getElementById(id);
+    const stage = $('stage');
+    const img = $('img');
+    const svg = $('svg');
+    const inputs = { cx: $('in-cx'), cy: $('in-cy'), hw: $('in-hw'), hh: $('in-hh') };
+    const sel = $('room-select');
+    ROOMS.forEach((r) => { const o = document.createElement('option'); o.value = r; o.textContent = r; sel.appendChild(o); });
+
+    async function loadJson() {
+      const res = await fetch('/theater/floor-diamonds.json?t=' + Date.now()).catch(() => null);
+      if (res && res.ok) {
+        json = await res.json();
+      } else {
+        // fallback: 默认值（与 detect 脚本 fallback 一致）
+        for (const r of ROOMS) json[r] = { cx: 0.5, cy: 0.6, hw: 0.42, hh: 0.26 };
+      }
+    }
+
+    async function loadRoom(id) {
+      cur = id;
+      img.src = `/theater/assets/backgrounds/room_${id}.png?t=${Date.now()}`;
+      await img.decode().catch(() => {});
+      imgW = img.naturalWidth;
+      imgH = img.naturalHeight;
+      img.style.width = imgW + 'px';
+      img.style.height = imgH + 'px';
+      svg.setAttribute('width', imgW);
+      svg.setAttribute('height', imgH);
+      const d = json[id] ?? { cx: 0.5, cy: 0.6, hw: 0.42, hh: 0.26 };
+      setDiamond(d);
+    }
+
+    function setDiamond(d) {
+      inputs.cx.value = d.cx.toFixed(3);
+      inputs.cy.value = d.cy.toFixed(3);
+      inputs.hw.value = d.hw.toFixed(3);
+      inputs.hh.value = d.hh.toFixed(3);
+      render();
+    }
+    function getDiamond() {
+      return {
+        cx: parseFloat(inputs.cx.value) || 0,
+        cy: parseFloat(inputs.cy.value) || 0,
+        hw: parseFloat(inputs.hw.value) || 0,
+        hh: parseFloat(inputs.hh.value) || 0,
+      };
+    }
+
+    function render() {
+      const d = getDiamond();
+      const cxPx = d.cx * imgW;
+      const cyPx = d.cy * imgH;
+      const hwPx = d.hw * imgW;
+      const hhPx = d.hh * imgH;
+      // svg outline
+      svg.innerHTML = `<polygon points="${cxPx},${cyPx - hhPx} ${cxPx + hwPx},${cyPx} ${cxPx},${cyPx + hhPx} ${cxPx - hwPx},${cyPx}" fill="rgba(0,255,255,0.15)" stroke="cyan" stroke-width="1.5"/>`;
+      // handles
+      $('h-top').style.left = cxPx + 'px';
+      $('h-top').style.top = (cyPx - hhPx) + 'px';
+      $('h-right').style.left = (cxPx + hwPx) + 'px';
+      $('h-right').style.top = cyPx + 'px';
+      $('h-bottom').style.left = cxPx + 'px';
+      $('h-bottom').style.top = (cyPx + hhPx) + 'px';
+      $('h-left').style.left = (cxPx - hwPx) + 'px';
+      $('h-left').style.top = cyPx + 'px';
+      // sync json
+      json[cur] = d;
+      $('json-out').textContent = JSON.stringify(json, null, 2);
+    }
+
+    // 拖拽
+    let drag = null;
+    document.querySelectorAll('.handle').forEach((h) => {
+      h.addEventListener('mousedown', (e) => {
+        drag = { key: h.dataset.key };
+        e.preventDefault();
+      });
+    });
+    document.addEventListener('mousemove', (e) => {
+      if (!drag) return;
+      const rect = stage.getBoundingClientRect();
+      const px = e.clientX - rect.left;
+      const py = e.clientY - rect.top;
+      const d = getDiamond();
+      const cxPx = d.cx * imgW;
+      const cyPx = d.cy * imgH;
+      // 强制对称:右/左拖动只改 hw,top/bottom 拖动只改 hh,且基于 center 对称
+      if (drag.key === 'right') {
+        d.hw = Math.max(0.02, (px - cxPx) / imgW);
+      } else if (drag.key === 'left') {
+        d.hw = Math.max(0.02, (cxPx - px) / imgW);
+      } else if (drag.key === 'top') {
+        d.hh = Math.max(0.02, (cyPx - py) / imgH);
+      } else if (drag.key === 'bottom') {
+        // bottom 控制中心位置(因为大部分 PNG bottom 是已知的);拖动 bottom 同时调整 cy 和 hh
+        d.cy = py / imgH - d.hh;
+        // 用户应先调 hh,再用 bottom 锚定中心
+      }
+      setDiamond(d);
+    });
+    document.addEventListener('mouseup', () => { drag = null; });
+
+    // input 同步
+    Object.values(inputs).forEach((el) => el.addEventListener('input', render));
+
+    // 切换房间
+    sel.addEventListener('change', () => loadRoom(sel.value));
+    $('reset-btn').addEventListener('click', () => loadRoom(cur));
+    $('copy-btn').addEventListener('click', async () => {
+      await navigator.clipboard.writeText(JSON.stringify(json, null, 2));
+      $('copy-btn').textContent = '已复制!';
+      setTimeout(() => $('copy-btn').textContent = '复制 JSON', 1500);
+    });
+
+    loadJson().then(() => loadRoom('ceo_office'));
+  </script>
+</body>
+</html>

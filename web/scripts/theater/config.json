@@ -1,0 +1,143 @@
+{
+  "$schema": "./config-schema.json",
+  "version": 1,
+  "style_reference_seed": null,
+  "base_prompt_suffix": "Q-chibi proportions with large head and small body, top-down RPG pixel art sprite, 4-direction view, transparent background, crisp clean outline, flat colors with subtle shading, no dithering, readable silhouette at small size, high quality pixel art in the style of acclaimed indie pixel games. Anthropomorphic firefly: humanoid body with tiny translucent wings folded on back, two thin curved antennae sticking up from head, soft yellow-green glowing abdomen visible at belt area.",
+  "characters": [
+    {
+      "id": "ceo",
+      "role_zh": "CEO 总裁",
+      "department_id": null,
+      "is_player_avatar": true,
+      "prompt_specific": "middle-aged male executive in dark navy business suit with crisp white shirt and a small orange pocket square, neatly combed short dark brown hair with subtle silver at the temples, carrying a small golden trophy under one arm, confident and friendly expression with bright eyes"
+    },
+    {
+      "id": "coo",
+      "role_zh": "COO 运营 VP",
+      "department_id": "operations",
+      "is_player_avatar": false,
+      "prompt_specific": "professional businesswoman with a sharp short bob haircut, wearing a charcoal grey waistcoat over a white blouse, holding a sleek tablet, calm efficient demeanor"
+    },
+    {
+      "id": "ops",
+      "role_zh": "运营专员",
+      "department_id": "operations",
+      "is_player_avatar": false,
+      "prompt_specific": "young energetic male in a casual blue button-down shirt with rolled sleeves, headphones around neck, holding a clipboard with sales data charts, focused gaze"
+    },
+    {
+      "id": "pm",
+      "role_zh": "产品经理",
+      "department_id": "product",
+      "is_player_avatar": false,
+      "prompt_specific": "young woman with a tied-back ponytail, wearing a colorful patterned button-down with a lanyard ID badge, holding a sticky note pen, thoughtful curious expression"
+    },
+    {
+      "id": "designer",
+      "role_zh": "设计师",
+      "department_id": "product",
+      "is_player_avatar": false,
+      "prompt_specific": "non-binary creative with vibrant pastel colored fringe in dark hair, oversized cream sweater over blue jeans, headphones around neck, slightly more vivid translucent wings, artistic relaxed pose"
+    },
+    {
+      "id": "cto",
+      "role_zh": "CTO 技术 VP",
+      "department_id": "tech",
+      "is_player_avatar": false,
+      "prompt_specific": "thirty-something man in black hoodie with thin square glasses, slightly tousled brown hair, black laptop backpack on shoulder, focused intelligent expression"
+    },
+    {
+      "id": "engineer",
+      "role_zh": "工程师",
+      "department_id": "tech",
+      "is_player_avatar": false,
+      "prompt_specific": "young casual male in a graphic t-shirt and faded jeans, sneakers, hands in pockets, slightly slouched relaxed posture, mild smile"
+    },
+    {
+      "id": "marketer",
+      "role_zh": "营销经理",
+      "department_id": "marketing",
+      "is_player_avatar": false,
+      "prompt_specific": "stylish young man in a bright color blazer with a bow tie, holding a takeaway coffee cup, polished shoes, confident charismatic smile"
+    },
+    {
+      "id": "service",
+      "role_zh": "客服主管",
+      "department_id": "service",
+      "is_player_avatar": false,
+      "prompt_specific": "warm middle-aged woman in a pale business-casual blouse with a slim cardigan, headset around neck, friendly attentive smile, name badge clipped on cardigan"
+    },
+    {
+      "id": "warehouse",
+      "role_zh": "物流经理",
+      "department_id": "warehouse",
+      "is_player_avatar": false,
+      "prompt_specific": "stocky athletic man in a dark blue work vest over a yellow t-shirt, durable cargo pants, yellow safety helmet, sturdy boots, holding a shipping clipboard"
+    }
+  ],
+  "departments": [
+    {
+      "id": "operations",
+      "name_zh": "运营部",
+      "tileset_theme": "modern operations command room with sleek dual monitors showing line graphs and KPIs, neon kanban boards on wall, framed business flowcharts, blue accent lighting",
+      "objects": ["dual_monitor_desk", "kanban_board", "kpi_screen_wall", "data_flowchart_frame", "ergonomic_chair"]
+    },
+    {
+      "id": "product",
+      "name_zh": "产品部",
+      "tileset_theme": "product design studio with open sketch tables, sticky-notes covered cork wall, paper user-journey maps, paper prototype mockups scattered, warm wood floor",
+      "objects": ["sketch_table", "sticky_note_wall", "user_journey_print", "paper_prototype_stack", "designer_desk_lamp"]
+    },
+    {
+      "id": "tech",
+      "name_zh": "技术部",
+      "tileset_theme": "engineer workspace with dual ultrawide monitors, mechanical keyboards, leather gaming chairs, server rack posters on wall, snack corner with energy drinks, dark moody lighting",
+      "objects": ["dual_ultrawide_setup", "mechanical_keyboard", "gaming_chair", "server_rack_poster", "snack_corner_shelf"]
+    },
+    {
+      "id": "marketing",
+      "name_zh": "营销部",
+      "tileset_theme": "creative marketing studio with mood boards, poster walls of campaign visuals, professional photography ring lights, product display shelves with sample boxes, vibrant warm lighting",
+      "objects": ["mood_board", "campaign_poster_wall", "ring_light", "product_display_shelf", "creative_corkboard"]
+    },
+    {
+      "id": "service",
+      "name_zh": "客服部",
+      "tileset_theme": "customer service desk area with multiple call screens, neat headsets on stands, satisfaction smiley emoji wall posters, empathy training mirrors, warm soft lighting",
+      "objects": ["call_screen", "headset_stand", "smiley_wall_poster", "service_desk", "empathy_mirror"]
+    },
+    {
+      "id": "warehouse",
+      "name_zh": "仓储部",
+      "tileset_theme": "warehouse fulfillment area with stacked cardboard shipping boxes, packaging tape station, warehouse storage shelves with inventory labels, electric forklift, bright industrial lighting",
+      "objects": ["cardboard_box_stack", "packaging_station", "warehouse_shelf", "electric_forklift", "shipping_label_printer"]
+    }
+  ],
+  "fixed_rooms": [
+    {
+      "id": "ceo_office",
+      "name_zh": "CEO 办公室",
+      "tileset_theme": "executive CEO office with large mahogany desk, leather sofa, trophy display case, full bookshelf, panoramic city window, warm executive lighting",
+      "objects": ["mahogany_desk", "leather_sofa", "trophy_case", "tall_bookshelf", "executive_chair", "decorative_globe"]
+    },
+    {
+      "id": "meeting_room",
+      "name_zh": "会议室",
+      "tileset_theme": "formal meeting room with long polished conference table, ten ergonomic chairs around it, large whiteboard, projector screen pulled down, water pitcher and glasses, professional lighting",
+      "objects": ["long_conference_table", "ergonomic_meeting_chair", "whiteboard", "projector_screen", "water_pitcher_set", "wall_clock"]
+    }
+  ],
+  "tileset_base_palette": "warm neutral wood-tone floors with subtle texture variation; walls in soft warm beige with crown molding accents; dark walnut window frames; emphasis on cohesive earth tones that contrast against the green-yellow firefly glow",
+  "generation_settings": {
+    "character_size": 64,
+    "character_directions": 4,
+    "character_canvas": "64x64",
+    "tileset_size": 16,
+    "tileset_wang": true,
+    "object_canvas_max": 64,
+    "default_view": "high top-down",
+    "transparent_background": true,
+    "max_retries": 3,
+    "retry_delay_ms": 5000
+  }
+}

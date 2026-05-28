@@ -1,0 +1,428 @@
+{
+  "tilesets": [
+    {
+      "id": "ceo_office_floor",
+      "upper": "warm wood plank floor for an executive CEO office, polished mahogany tones",
+      "lower": "darker wood border tile"
+    },
+    {
+      "id": "ceo_office_wall",
+      "upper": "orange-toned office wall with crown molding, trophy displays",
+      "lower": "wood baseboard"
+    },
+    {
+      "id": "meeting_floor",
+      "upper": "professional meeting room carpet, navy with subtle pattern",
+      "lower": "darker carpet edge"
+    },
+    {
+      "id": "meeting_wall",
+      "upper": "meeting room wall with whiteboard and projector accents",
+      "lower": "cream wallpaper"
+    },
+    {
+      "id": "operations_floor",
+      "upper": "cool blue tech floor for operations command room",
+      "lower": "gray border"
+    },
+    {
+      "id": "operations_wall",
+      "upper": "monitor data wall with KPI screens",
+      "lower": "dark blue paint"
+    },
+    {
+      "id": "product_floor",
+      "upper": "warm wood floor for product design studio",
+      "lower": "darker wood"
+    },
+    {
+      "id": "product_wall",
+      "upper": "sticky note wall with paper prototypes",
+      "lower": "cream wallpaper"
+    },
+    {
+      "id": "tech_floor",
+      "upper": "dark moody tech floor with subtle hex pattern",
+      "lower": "black border tile"
+    },
+    {
+      "id": "tech_wall",
+      "upper": "server rack poster wall with neon highlights",
+      "lower": "matte black"
+    },
+    {
+      "id": "marketing_floor",
+      "upper": "warm marketing studio floor",
+      "lower": "reddish border"
+    },
+    {
+      "id": "marketing_wall",
+      "upper": "campaign poster wall with mood boards",
+      "lower": "cream wallpaper"
+    },
+    {
+      "id": "service_floor",
+      "upper": "soft beige customer service carpet",
+      "lower": "darker carpet edge"
+    },
+    {
+      "id": "service_wall",
+      "upper": "satisfaction smiley posters wall",
+      "lower": "pale yellow paint"
+    },
+    {
+      "id": "warehouse_floor",
+      "upper": "industrial concrete warehouse floor with safety lines",
+      "lower": "painted gray border"
+    },
+    {
+      "id": "warehouse_wall",
+      "upper": "warehouse storage shelves wall",
+      "lower": "galvanized metal"
+    }
+  ],
+  "objects": [
+    {
+      "id": "mahogany_desk",
+      "size": [
+        96,
+        64
+      ],
+      "view": "high top-down",
+      "desc": "ornate mahogany executive desk with leather inlay top, top-down view"
+    },
+    {
+      "id": "leather_sofa",
+      "size": [
+        96,
+        48
+      ],
+      "view": "high top-down",
+      "desc": "cognac leather two-seat sofa, top-down view"
+    },
+    {
+      "id": "trophy_case",
+      "size": [
+        64,
+        96
+      ],
+      "view": "high top-down",
+      "desc": "glass trophy display case with golden cups inside, top-down view"
+    },
+    {
+      "id": "tall_bookshelf",
+      "size": [
+        48,
+        96
+      ],
+      "view": "high top-down",
+      "desc": "tall wooden bookshelf with colorful books, top-down view"
+    },
+    {
+      "id": "executive_chair",
+      "size": [
+        48,
+        48
+      ],
+      "view": "high top-down",
+      "desc": "high-back leather executive office chair, top-down view"
+    },
+    {
+      "id": "decorative_globe",
+      "size": [
+        32,
+        32
+      ],
+      "view": "high top-down",
+      "desc": "antique decorative globe on a wooden stand, top-down view"
+    },
+    {
+      "id": "long_conference_table",
+      "size": [
+        192,
+        48
+      ],
+      "view": "high top-down",
+      "desc": "long polished wooden conference table for 10 people, top-down view"
+    },
+    {
+      "id": "ergonomic_meeting_chair",
+      "size": [
+        32,
+        32
+      ],
+      "view": "high top-down",
+      "desc": "modern ergonomic meeting chair, top-down view"
+    },
+    {
+      "id": "whiteboard",
+      "size": [
+        96,
+        32
+      ],
+      "view": "high top-down",
+      "desc": "wall-mounted whiteboard with marker tray, top-down view"
+    },
+    {
+      "id": "projector_screen",
+      "size": [
+        96,
+        32
+      ],
+      "view": "high top-down",
+      "desc": "pulled-down projector screen, top-down view"
+    },
+    {
+      "id": "water_pitcher_set",
+      "size": [
+        32,
+        32
+      ],
+      "view": "high top-down",
+      "desc": "glass water pitcher with two glasses on a tray, top-down view"
+    },
+    {
+      "id": "wall_clock",
+      "size": [
+        32,
+        32
+      ],
+      "view": "high top-down",
+      "desc": "modern circular wall clock, top-down view"
+    },
+    {
+      "id": "dual_monitor_desk",
+      "size": [
+        96,
+        64
+      ],
+      "view": "high top-down",
+      "desc": "modern desk with two monitors showing business charts, top-down view"
+    },
+    {
+      "id": "kanban_board",
+      "size": [
+        96,
+        48
+      ],
+      "view": "high top-down",
+      "desc": "kanban board with colorful sticky notes, top-down view"
+    },
+    {
+      "id": "kpi_screen_wall",
+      "size": [
+        128,
+        48
+      ],
+      "view": "high top-down",
+      "desc": "wall-mounted KPI dashboard screen, top-down view"
+    },
+    {
+      "id": "data_flowchart_frame",
+      "size": [
+        64,
+        64
+      ],
+      "view": "high top-down",
+      "desc": "framed business flowchart on wall, top-down view"
+    },
+    {
+      "id": "sketch_table",
+      "size": [
+        96,
+        64
+      ],
+      "view": "high top-down",
+      "desc": "design sketch table with paper drawings and pencils, top-down view"
+    },
+    {
+      "id": "sticky_note_wall",
+      "size": [
+        96,
+        64
+      ],
+      "view": "high top-down",
+      "desc": "cork wall covered with colorful sticky notes, top-down view"
+    },
+    {
+      "id": "paper_prototype_stack",
+      "size": [
+        48,
+        48
+      ],
+      "view": "high top-down",
+      "desc": "stack of paper prototype mockups, top-down view"
+    },
+    {
+      "id": "designer_desk_lamp",
+      "size": [
+        32,
+        32
+      ],
+      "view": "high top-down",
+      "desc": "flexible designer desk lamp with warm light, top-down view"
+    },
+    {
+      "id": "dual_ultrawide_setup",
+      "size": [
+        96,
+        64
+      ],
+      "view": "high top-down",
+      "desc": "gaming-style desk with dual ultrawide monitors and RGB keyboard, top-down view"
+    },
+    {
+      "id": "mechanical_keyboard",
+      "size": [
+        48,
+        32
+      ],
+      "view": "high top-down",
+      "desc": "mechanical keyboard with colorful keycaps, top-down view"
+    },
+    {
+      "id": "server_rack_poster",
+      "size": [
+        64,
+        96
+      ],
+      "view": "high top-down",
+      "desc": "framed server rack diagram poster on wall, top-down view"
+    },
+    {
+      "id": "snack_corner_shelf",
+      "size": [
+        64,
+        48
+      ],
+      "view": "high top-down",
+      "desc": "small shelf with energy drinks and snacks, top-down view"
+    },
+    {
+      "id": "mood_board",
+      "size": [
+        96,
+        64
+      ],
+      "view": "high top-down",
+      "desc": "creative mood board with magazine clippings, top-down view"
+    },
+    {
+      "id": "campaign_poster_wall",
+      "size": [
+        128,
+        64
+      ],
+      "view": "high top-down",
+      "desc": "wall covered in advertising campaign posters, top-down view"
+    },
+    {
+      "id": "ring_light",
+      "size": [
+        48,
+        48
+      ],
+      "view": "high top-down",
+      "desc": "photography ring light on a stand, top-down view"
+    },
+    {
+      "id": "product_display_shelf",
+      "size": [
+        96,
+        48
+      ],
+      "view": "high top-down",
+      "desc": "product sample display shelf with various boxes, top-down view"
+    },
+    {
+      "id": "call_screen",
+      "size": [
+        64,
+        48
+      ],
+      "view": "high top-down",
+      "desc": "customer service call screen on a desk, top-down view"
+    },
+    {
+      "id": "headset_stand",
+      "size": [
+        32,
+        32
+      ],
+      "view": "high top-down",
+      "desc": "headset on a stand, top-down view"
+    },
+    {
+      "id": "smiley_wall_poster",
+      "size": [
+        96,
+        48
+      ],
+      "view": "high top-down",
+      "desc": "wall poster with rows of smiley face emoji, top-down view"
+    },
+    {
+      "id": "empathy_mirror",
+      "size": [
+        48,
+        32
+      ],
+      "view": "high top-down",
+      "desc": "small training mirror on a stand, top-down view"
+    },
+    {
+      "id": "cardboard_box_stack",
+      "size": [
+        64,
+        64
+      ],
+      "view": "high top-down",
+      "desc": "stack of cardboard shipping boxes, top-down view"
+    },
+    {
+      "id": "packaging_station",
+      "size": [
+        96,
+        64
+      ],
+      "view": "high top-down",
+      "desc": "packaging station with tape dispenser and bubble wrap, top-down view"
+    },
+    {
+      "id": "warehouse_shelf",
+      "size": [
+        128,
+        48
+      ],
+      "view": "high top-down",
+      "desc": "warehouse storage shelf with inventory labels, top-down view"
+    },
+    {
+      "id": "electric_forklift",
+      "size": [
+        64,
+        96
+      ],
+      "view": "high top-down",
+      "desc": "small electric forklift, top-down view"
+    }
+  ],
+  "cursors": [
+    {
+      "id": "whip-idle",
+      "size": [
+        32,
+        32
+      ],
+      "desc": "pixel art cursor: small leather whip coiled at rest, transparent background, tip near top-left"
+    },
+    {
+      "id": "whip-active",
+      "size": [
+        32,
+        32
+      ],
+      "desc": "pixel art cursor: small leather whip mid-snap with raised handle, transparent background, tip near top-left"
+    }
+  ]
+}
