@@ -182,7 +182,7 @@ firefly/
 
 ## 📜 协议
 
-代码用于 **AttraX Spring Hackathon** 演示。第三方资源：
+代码用于 **BEYOND HACK DAY** 演示。第三方资源：
 - 像素素材包：Modern Interiors v2.2 (Limezu) — 见 `assets/theater-tileset/Modern tiles_Free/LICENSE.txt`
 - 字体：Inter / Lora / JetBrains Mono（Google Fonts，OFL 1.1）
 - 图标：Lucide Icons (ISC)
