@@ -1,4 +1,8 @@
 {
+  "metadata": {
+    "title": "萤火虫 · 协同 AI 操作系统",
+    "description": "每位员工都拥有一位 AI 代表。代表之间互相协作，让人不必亲自沟通。"
+  },
   "common": {
     "appName": "萤火虫",
     "signIn": "登录",

@@ -27,6 +27,40 @@ export type AppEvent =
   | { type: 'theater.meeting.transcript'; orgId: string; data: { meetingId: string; round: number; speakerEmployeeId: string; chunk: string; isFinal: boolean } }
   | { type: 'theater.meeting.completed'; orgId: string; data: { meetingId: string; report: ReportData } }
   | { type: 'theater.meeting.failed'; orgId: string; data: { meetingId: string; error: string } }
+  | {
+      type: 'theater.meeting.escalated';
+      orgId: string;
+      data: {
+        meetingId: string;
+        options: Array<{ label: 'A' | 'B' | 'C'; text: string; risk: string; recommended: boolean }>;
+        dissents: Array<{ byEmployeeId: string; reason: string }>;
+        summonedEmployeeId: string;
+      };
+    }
+  | {
+      type: 'theater.decision.recorded';
+      orgId: string;
+      data: {
+        meetingId: string;
+        precedentId: string;
+        question: string;
+        chosenOption: { label: string; text: string };
+        decidedByName: string;
+      };
+    }
+  | {
+      type: 'theater.meeting.precedent_applied';
+      orgId: string;
+      data: {
+        meetingId: string;
+        precedentId: string;
+        precedentQuestion: string;
+        chosenOption: { label: string; text: string };
+        decidedByName: string;
+        decidedAt: string;
+        distance: number;
+      };
+    }
   | { type: 'theater.overload.failed'; orgId: string; data: { error: string } }
   | { type: 'theater.overtime.walking'; orgId: string; data: { requestId: string; fromEmployeeId: string } }
   | { type: 'theater.overtime.decided'; orgId: string; data: { requestId: string; decision: 'approve' | 'reject' } }

@@ -269,15 +269,124 @@ export class OfficeWorldScene extends Phaser.Scene {
     const offComplete = this.bus.on('meeting:completed', () => {
       this.dispersAfterMeeting();
     });
-    // 会议 transcript 不再弹头顶气泡 —— 底部 MeetingTranscriptBar 和右侧 ConversationPanel 已显示
-    const offTranscript = this.bus.on('meeting:transcript', () => {
-      // intentionally no-op (keep listener for completeness)
+    // 会议 transcript:让发言者头顶弹气泡,强化"小人真的在对话"的剧场感
+    // 右侧 ConversationPanel 同时流式显示完整文字,两边互补
+    const offTranscript = this.bus.on('meeting:transcript', (payload) => {
+      this.popupSpeechBubble(payload.speakerEmployeeId, payload.chunk);
     });
     // Agent 加班申请：自动从工位寻路到 CEO 办公室
     const offOvertime = this.bus.on('overtime:walking', (payload) => {
       this.handleOvertimeWalking(payload.fromEmployeeId);
     });
-    this.busOffs.push(offGather, offComplete, offTranscript, offOvertime);
+    // M1 v4.11:升级 → 红色 overlay + 召唤决策人(CEO 从办公室寻路入会议室)
+    const offEscalated = this.bus.on('meeting:escalated', (payload) => {
+      this.handleMeetingEscalated(payload.summonedEmployeeId);
+    });
+    // M1 v4.11:决策记录 → 金色闪光 + 清 overlay
+    const offDecided = this.bus.on('decision:recorded', () => {
+      this.handleDecisionRecorded();
+    });
+    this.busOffs.push(offGather, offComplete, offTranscript, offOvertime, offEscalated, offDecided);
+  }
+
+  private escalationOverlay: Phaser.GameObjects.Rectangle | null = null;
+  private escalationBanner: Phaser.GameObjects.Text | null = null;
+
+  private handleMeetingEscalated(summonedEmployeeId: string) {
+    const cam = this.cameras.main;
+    // 1) 红色 overlay 全屏脉冲(M1 v4.11 AC-T7-6)
+    if (!this.escalationOverlay) {
+      const w = MAP_COLS * TILE;
+      const h = MAP_ROWS * TILE;
+      this.escalationOverlay = this.add
+        .rectangle(w / 2, h / 2, w, h, 0xef4444, 0.18)
+        .setDepth(800);
+      this.tweens.add({
+        targets: this.escalationOverlay,
+        alpha: { from: 0.18, to: 0.32 },
+        duration: 900,
+        yoyo: true,
+        repeat: -1,
+      });
+    }
+    // 2) 顶部横幅(2 秒渐隐)
+    this.escalationBanner = this.add
+      .text(cam.scrollX + cam.width / 2 / cam.zoom, cam.scrollY + 24, '⚠️ 协商陷入死循环,正在召唤老板', {
+        fontFamily: 'Inter, "PingFang SC", "Microsoft YaHei", sans-serif',
+        fontSize: '14px',
+        fontStyle: 'bold',
+        color: '#ffffff',
+        backgroundColor: '#ef4444',
+        padding: { x: 10, y: 6 },
+      })
+      .setOrigin(0.5, 0)
+      .setScrollFactor(0)
+      .setDepth(2000);
+    this.escalationBanner.setResolution(3);
+    this.tweens.add({
+      targets: this.escalationBanner,
+      alpha: 0,
+      delay: 2500,
+      duration: 800,
+      onComplete: () => {
+        this.escalationBanner?.destroy();
+        this.escalationBanner = null;
+      },
+    });
+    // 3) 召唤 CEO 从办公室寻路到会议室(若已经在则跳过)
+    this.summonToMeetingRoom(summonedEmployeeId);
+  }
+
+  private handleDecisionRecorded() {
+    // 1) 金色闪光 (会议室中央)
+    const meetingRoom = ROOM_LAYOUT.find((r) => r.id === 'meeting_room');
+    if (meetingRoom) {
+      const cx = (meetingRoom.x + meetingRoom.w / 2) * TILE;
+      const cy = (meetingRoom.y + meetingRoom.h / 2) * TILE;
+      const burst = this.add.circle(cx, cy, 30, 0xfbbf24, 0.8).setDepth(900);
+      this.tweens.add({
+        targets: burst,
+        alpha: 0,
+        scale: { from: 0.5, to: 3 },
+        duration: 700,
+        onComplete: () => burst.destroy(),
+      });
+    }
+    // 2) 清红色 overlay
+    if (this.escalationOverlay) {
+      this.tweens.add({
+        targets: this.escalationOverlay,
+        alpha: 0,
+        duration: 400,
+        onComplete: () => {
+          this.escalationOverlay?.destroy();
+          this.escalationOverlay = null;
+        },
+      });
+    }
+  }
+
+  private summonToMeetingRoom(employeeId: string) {
+    const character = this.characters.get(employeeId);
+    const meetingRoom = ROOM_LAYOUT.find((r) => r.id === 'meeting_room');
+    if (!character || !meetingRoom?.meetingChairs) return;
+    const fromTileX = Math.floor(character.sprite.x / TILE);
+    const fromTileY = Math.floor(character.sprite.y / TILE);
+    // 选第一张椅子(若被占可改成最近空椅,M1 简化)
+    const chair = meetingRoom.meetingChairs[0];
+    if (!chair) return;
+    this.pathfinder.findPath({
+      fromTileX,
+      fromTileY,
+      toTileX: chair.x,
+      toTileY: chair.y,
+      callback: (path) => {
+        if (!path) return;
+        character.walkAlongPath(path, () => {
+          character.setState('discussing');
+        });
+      },
+    });
   }
 
   private handleOvertimeWalking(fromEmployeeId: string) {

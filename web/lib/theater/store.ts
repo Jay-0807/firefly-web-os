@@ -57,14 +57,56 @@ export type ViewerInfo = {
   isCEO: boolean;
 };
 
+export type TranscriptChunk = {
+  meetingId: string;
+  round: number;
+  speakerEmployeeId: string;
+  chunk: string;
+  isFinal: boolean;
+};
+
+export type EscalationOption = {
+  label: 'A' | 'B' | 'C';
+  text: string;
+  risk: string;
+  recommended: boolean;
+};
+
+export type Dissent = {
+  byEmployeeId: string;
+  reason: string;
+};
+
+export type EscalationData = {
+  options: EscalationOption[];
+  dissents: Dissent[];
+  summonedEmployeeId: string;
+};
+
+export type PrecedentSlim = {
+  id: string;
+  question: string;
+  chosenOption: { label: string; text: string };
+  decidedByName: string;
+  decidedAt: string;
+};
+
 export type CurrentMeeting = {
   meetingId: string;
   topic: string;
   participantIds: string[];
-  status: 'gathering' | 'discussing' | 'reporting' | 'completed';
-  transcript: Array<{ round: number; speakerEmployeeId: string; chunk: string; isFinal: boolean }>;
+  status:
+    | 'gathering'
+    | 'discussing'
+    | 'reporting'
+    | 'completed'
+    | 'escalated_pending'
+    | 'escalated_resolved'
+    | 'escalated_dismissed';
+  transcript: TranscriptChunk[];
   reportArtifactId: string | null;
-  report: ReportData | null; // iter v4.10:结构化报告对象,completed 时由 SSE 填充
+  report: ReportData | null;
+  escalation: EscalationData | null; // M1 v4.11:升级时填充,拍板后清
 } | null;
 
 type TheaterState = {
@@ -83,6 +125,20 @@ type TheaterState = {
   whipMode: boolean;
   cursorOnEmployee: string | null;
   nudgeHistory: NudgeEvent[];
+
+  /* — M1 v4.11 决策记忆 — */
+  precedents: PrecedentSlim[];
+
+  /* — M2 v4.11 流程在长出来 — */
+  matchedPrecedent: {
+    meetingId: string;
+    precedentId: string;
+    precedentQuestion: string;
+    chosenOption: { label: string; text: string };
+    decidedByName: string;
+    decidedAt: string;
+    distance: number;
+  } | null;
 
   /* — async lifecycle — */
   bootstrapped: boolean;
@@ -104,9 +160,18 @@ type TheaterState = {
   highlightEmployee: (employeeId: string | null) => void;
 
   startMeeting: (m: NonNullable<CurrentMeeting>) => void;
-  appendTranscript: (chunk: { round: number; speakerEmployeeId: string; chunk: string; isFinal: boolean }) => void;
+  appendTranscript: (chunk: TranscriptChunk) => void;
   completeMeeting: (report: ReportData) => void;
   clearMeeting: () => void;
+  setEscalation: (e: EscalationData) => void;
+  clearEscalation: () => void;
+  setPrecedents: (ps: PrecedentSlim[]) => void;
+  appendPrecedent: (p: PrecedentSlim) => void;
+  removePrecedent: (id: string) => void;
+  setMatchedPrecedent: (m: TheaterState['matchedPrecedent']) => void;
+  clearMatchedPrecedent: () => void;
+  selectedPrecedentId: string | null;
+  setSelectedPrecedentId: (id: string | null) => void;
 
   openDialogue: (partnerEmployeeId: string) => void;
   closeDialogue: () => void;
@@ -130,6 +195,10 @@ export const useTheaterStore = create<TheaterState>((set) => ({
   whipMode: false,
   cursorOnEmployee: null,
   nudgeHistory: [],
+
+  precedents: [],
+  matchedPrecedent: null,
+  selectedPrecedentId: null,
 
   bootstrapped: false,
   bootstrapError: null,
@@ -165,11 +234,15 @@ export const useTheaterStore = create<TheaterState>((set) => ({
   startMeeting: (m) => set({ currentMeeting: m }),
 
   appendTranscript: (chunk) =>
-    set((s) => ({
-      currentMeeting: s.currentMeeting
-        ? { ...s.currentMeeting, transcript: [...s.currentMeeting.transcript, chunk] }
-        : null,
-    })),
+    set((s) => {
+      // 校验:transcript 必须属于当前会议(防止串场议题 SSE 污染)
+      if (!s.currentMeeting || s.currentMeeting.meetingId !== chunk.meetingId) {
+        return s;
+      }
+      return {
+        currentMeeting: { ...s.currentMeeting, transcript: [...s.currentMeeting.transcript, chunk] },
+      };
+    }),
 
   completeMeeting: (report) =>
     set((s) => ({
@@ -179,6 +252,37 @@ export const useTheaterStore = create<TheaterState>((set) => ({
     })),
 
   clearMeeting: () => set({ currentMeeting: null }),
+
+  setEscalation: (e) =>
+    set((s) =>
+      s.currentMeeting
+        ? { currentMeeting: { ...s.currentMeeting, status: 'escalated_pending', escalation: e } }
+        : { currentMeeting: null },
+    ),
+
+  clearEscalation: () =>
+    set((s) =>
+      s.currentMeeting
+        ? { currentMeeting: { ...s.currentMeeting, escalation: null } }
+        : { currentMeeting: null },
+    ),
+
+  setPrecedents: (ps) => set({ precedents: ps }),
+  appendPrecedent: (p) =>
+    set((s) =>
+      // 按 id 去重:本地拍板后立即 append + SSE 也可能 append 同一条,防重复
+      s.precedents.some((x) => x.id === p.id)
+        ? s
+        : { precedents: [p, ...s.precedents].slice(0, 20) },
+    ),
+
+  removePrecedent: (id) =>
+    set((s) => ({ precedents: s.precedents.filter((p) => p.id !== id) })),
+
+  setMatchedPrecedent: (m) => set({ matchedPrecedent: m }),
+  clearMatchedPrecedent: () => set({ matchedPrecedent: null }),
+
+  setSelectedPrecedentId: (id) => set({ selectedPrecedentId: id }),
 
   openDialogue: (partnerEmployeeId) => set({ dialogueOpen: true, dialoguePartnerId: partnerEmployeeId }),
   closeDialogue: () => set({ dialogueOpen: false, dialoguePartnerId: null }),

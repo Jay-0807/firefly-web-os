@@ -30,6 +30,8 @@ export const tasks = pgTable(
     }).default('not_started'),
     reviewRounds: integer('review_rounds').default(0).notNull(),
     sopNodeId: uuid('sop_node_id'),
+    // M1 v4.11:theater meeting actionItems 自动开 task 时记录来源 meeting,用于追溯
+    sourceMeetingId: uuid('source_meeting_id'),
     output: jsonb('output'),
     budgetTokens: integer('budget_tokens'),
     consumedTokens: integer('consumed_tokens').default(0).notNull(),

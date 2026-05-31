@@ -4,6 +4,7 @@ import { useTheaterStore } from '@/lib/theater/store';
 import { useTranslations } from 'next-intl';
 import { MessageSquare, FileText, Zap, Radio, Star } from 'lucide-react';
 import { MeetingReportContent } from './MeetingReportContent';
+import { PrecedentList } from './PrecedentList';
 
 export function ConversationPanel() {
   const t = useTranslations('theater');
@@ -89,6 +90,9 @@ export function ConversationPanel() {
             )}
           </section>
         ) : null}
+
+        {/* M1 v4.11 决策先例区 — 常驻第 2 位,体现"流程在长出来" */}
+        <PrecedentList />
 
         {/* 会话(1对1) */}
         <section>

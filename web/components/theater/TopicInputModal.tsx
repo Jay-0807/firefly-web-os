@@ -65,6 +65,7 @@ export function TopicInputModal() {
         transcript: [],
         reportArtifactId: null,
         report: null,
+        escalation: null,
       });
       setOpen(false);
     } catch (err) {

@@ -3,35 +3,7 @@ import { db } from '@/lib/db/client';
 import { employees, departments, departmentMembers, agents, tasks } from '@/lib/db/schema';
 import { eq } from 'drizzle-orm';
 import { requireSession } from '@/lib/session';
-
-const SPRITE_BY_TITLE: Record<string, string> = {
-  CEO: 'ceo',
-  Owner: 'ceo',
-  '总裁': 'ceo',
-  '创始人': 'ceo',
-  COO: 'coo',
-  '运营 VP': 'coo',
-  '运营VP': 'coo',
-  '运营专员': 'ops',
-  '产品经理': 'pm',
-  '设计师': 'designer',
-  CTO: 'cto',
-  '技术 VP': 'cto',
-  '技术VP': 'cto',
-  '工程师': 'engineer',
-  '营销经理': 'marketer',
-  '客服主管': 'service',
-  '物流经理': 'warehouse',
-};
-
-const FALLBACK_SPRITES = ['ops', 'pm', 'designer', 'engineer', 'marketer', 'service', 'warehouse'];
-
-function pickSprite(title: string | null, fallbackIdx: number): string {
-  if (!title) return FALLBACK_SPRITES[fallbackIdx % FALLBACK_SPRITES.length];
-  return SPRITE_BY_TITLE[title] ?? FALLBACK_SPRITES[fallbackIdx % FALLBACK_SPRITES.length];
-}
-
-const CEO_TITLE_RE = /CEO|Owner|总裁|创始人/i;
+import { assignSpritesToEmployees, CEO_TITLE_RE } from '@/lib/theater/sprite-mapping';
 
 export async function GET() {
   let session;
@@ -60,7 +32,21 @@ export async function GET() {
       .innerJoin(employees, eq(employees.id, departmentMembers.employeeId))
       .where(eq(employees.orgId, session.orgId)),
     db.select().from(agents).where(eq(agents.orgId, session.orgId)),
-    db.select().from(tasks).where(eq(tasks.orgId, session.orgId)).limit(50),
+    // M1 v4.11 hotfix:显式 select 只取 bootstrap 需要的字段,排除 source_meeting_id
+    // 防止 migration 0007 未跑时 drizzle SELECT * 引用不存在的列导致 500
+    db
+      .select({
+        id: tasks.id,
+        orgId: tasks.orgId,
+        title: tasks.title,
+        status: tasks.status,
+        ownerEmployeeId: tasks.ownerEmployeeId,
+        assigneeAgentId: tasks.assigneeAgentId,
+        createdAt: tasks.createdAt,
+      })
+      .from(tasks)
+      .where(eq(tasks.orgId, session.orgId))
+      .limit(50),
   ]);
 
   const empIdSet = new Set(empRows.map((e) => e.id));
@@ -77,32 +63,8 @@ export async function GET() {
   const viewer = empRows.find((e) => e.id === session.employeeId);
   const isCEO = !!viewer && CEO_TITLE_RE.test(viewer.title ?? '') || viewer?.role === 'owner';
 
-  // 去重：同一个 sprite 只用 1 次（manifest 有 10 个 sprite）
-  // 0) 先把 'ceo' sprite 锁给真正的 CEO（role='owner' 或 title 匹配 CEO_TITLE_RE）
-  //    避免 CEO 的 title 不在 SPRITE_BY_TITLE 表里时被 fallback 到 'ops' 等其他 sprite
-  // 1) 剩下的员工按 title 严格分配优先 sprite
-  // 2) 已用过的 sprite 替换为下一个未用 sprite（按 SPRITE_ORDER 顺序）
-  const SPRITE_ORDER = ['ceo', 'coo', 'ops', 'pm', 'designer', 'cto', 'engineer', 'marketer', 'service', 'warehouse'];
-  const empSpriteMap = new Map<string, string>();
-  const usedSprites = new Set<string>();
-
-  const ceoEmp = empRows.find(
-    (e) => e.role === 'owner' || CEO_TITLE_RE.test(e.title ?? ''),
-  );
-  if (ceoEmp) {
-    empSpriteMap.set(ceoEmp.id, 'ceo');
-    usedSprites.add('ceo');
-  }
-
-  empRows.forEach((emp, idx) => {
-    if (empSpriteMap.has(emp.id)) return; // CEO 已预分配
-    let sprite = pickSprite(emp.title, idx);
-    if (usedSprites.has(sprite)) {
-      sprite = SPRITE_ORDER.find((s) => !usedSprites.has(s)) ?? sprite;
-    }
-    usedSprites.add(sprite);
-    empSpriteMap.set(emp.id, sprite);
-  });
+  // sprite 分配单一来源:web/lib/theater/sprite-mapping.ts(meeting/route 也用)
+  const empSpriteMap = assignSpritesToEmployees(empRows);
 
   const departmentMembersAcc = new Map<string, string[]>();
   for (const [empId, deptId] of empDept) {

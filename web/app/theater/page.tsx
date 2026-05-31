@@ -30,6 +30,21 @@ const MeetingTranscriptBar = dynamic(
   () => import('@/components/theater/MeetingTranscriptBar').then((m) => m.MeetingTranscriptBar),
   { ssr: false },
 );
+const DecisionCard = dynamic(
+  () => import('@/components/theater/DecisionCard').then((m) => m.DecisionCard),
+  { ssr: false },
+);
+const PrecedentMatchedCard = dynamic(
+  () => import('@/components/theater/PrecedentMatchedCard').then((m) => m.PrecedentMatchedCard),
+  { ssr: false },
+);
+const RoiHud = dynamic(() => import('@/components/theater/RoiHud').then((m) => m.RoiHud), {
+  ssr: false,
+});
+const PrecedentDetailModal = dynamic(
+  () => import('@/components/theater/PrecedentDetailModal').then((m) => m.PrecedentDetailModal),
+  { ssr: false },
+);
 
 export default function TheaterPage() {
   // 'use client' file: useTranslations is fine but unused root-side here
@@ -116,10 +131,6 @@ export default function TheaterPage() {
   useEffect(() => {
     if (bootstrapped) return;
     let aborted = false;
-    // Theater bootstrap response is `{success, data, error}` rather than
-    // `{data, error}`. apiFetch's normal {data} extraction picks up `data`
-    // correctly; an HTTP error code routes through the catch where we surface
-    // a generic message to the bootstrap-error store.
     api
       .get('/api/theater/bootstrap')
       .then((data) => {
@@ -134,6 +145,26 @@ export default function TheaterPage() {
     };
   }, [bootstrapped, setBootstrap, setBootstrapError]);
 
+  // M1 v4.11:决策先例独立 effect(只 mount 拉一次)。
+  // 不能塞进 bootstrap effect:bootstrap 先完成 → bootstrapped 变 true →
+  // effect cleanup 把 aborted=true → precedents 晚一步回来被 aborted 跳过 → 永远显示 0。
+  useEffect(() => {
+    let aborted = false;
+    api
+      .get('/api/theater/precedents?limit=10')
+      .then((data) => {
+        if (aborted) return;
+        const ps = (data as { id: string; question: string; chosenOption: { label: string; text: string }; decidedByName: string; decidedAt: string }[]) ?? [];
+        useTheaterStore.getState().setPrecedents(ps);
+      })
+      .catch(() => {
+        // 决策先例拉失败不阻塞 theater 显示
+      });
+    return () => {
+      aborted = true;
+    };
+  }, []);
+
   return (
     <>
       <Shell
@@ -146,6 +177,10 @@ export default function TheaterPage() {
             <MeetingTranscriptBar />
             <DialogueBox />
             <MeetingTopicBar />
+            <DecisionCard />
+            <PrecedentMatchedCard />
+            <RoiHud />
+            <PrecedentDetailModal />
           </>
         }
       />

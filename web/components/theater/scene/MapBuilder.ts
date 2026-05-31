@@ -234,7 +234,11 @@ export class MapBuilder {
       label.setResolution(3);
     }
 
-    // ====== 物理：菱形 4 条边作为 angled wall（外层 cluster 菱形）======
+    // ====== 物理:菱形 4 条边作为 angled wall(外层 cluster 菱形)======
+    // 重要:Phaser Arcade 物理是轴对齐 AABB,旋转 rect 的 AABB 会比 rect 本身大很多
+    // (旋转 26.57° 时 AABB 厚度 ≈ length×0.447 + thickness×0.894,长边会产生大量幽灵碰撞 = 空气墙)
+    // 修复:把每条边切成 SEGMENTS_PER_EDGE 段,每段 length 缩小 → AABB 厚度大幅减小
+    const SEGMENTS_PER_EDGE = 4;
     const outerEdges: Array<{ x1: number; y1: number; x2: number; y2: number }> = [
       { x1: cxPx, y1: cyPx - hhPx, x2: cxPx + hwPx, y2: cyPx },
       { x1: cxPx + hwPx, y1: cyPx, x2: cxPx, y2: cyPx + hhPx },
@@ -242,7 +246,20 @@ export class MapBuilder {
       { x1: cxPx - hwPx, y1: cyPx, x2: cxPx, y2: cyPx - hhPx },
     ];
     for (const edge of outerEdges) {
-      MapBuilder.addAngledWall(scene, edge, obstacles);
+      for (let i = 0; i < SEGMENTS_PER_EDGE; i++) {
+        const t1 = i / SEGMENTS_PER_EDGE;
+        const t2 = (i + 1) / SEGMENTS_PER_EDGE;
+        MapBuilder.addAngledWall(
+          scene,
+          {
+            x1: edge.x1 + (edge.x2 - edge.x1) * t1,
+            y1: edge.y1 + (edge.y2 - edge.y1) * t1,
+            x2: edge.x1 + (edge.x2 - edge.x1) * t2,
+            y2: edge.y1 + (edge.y2 - edge.y1) * t2,
+          },
+          obstacles,
+        );
+      }
     }
 
     // ====== 房间背墙物理:floor diamond NW + NE 边各自向上平移 wall_h 形成的 2 个平行四边形 ======
@@ -385,8 +402,9 @@ export class MapBuilder {
     const midY = (edge.y1 + edge.y2) / 2;
     const length = Math.sqrt((edge.x2 - edge.x1) ** 2 + (edge.y2 - edge.y1) ** 2);
     const angle = Math.atan2(edge.y2 - edge.y1, edge.x2 - edge.x1);
+    // 厚度 TILE/4(原 TILE/2)进一步压缩 AABB 包围盒,配合分段调用减少空气墙
     const wall = scene.add
-      .rectangle(midX, midY, length, TILE / 2, 0xff0000, 0)
+      .rectangle(midX, midY, length, TILE / 4, 0xff0000, 0)
       .setOrigin(0.5, 0.5);
     wall.setRotation(angle);
     scene.physics.add.existing(wall, true);

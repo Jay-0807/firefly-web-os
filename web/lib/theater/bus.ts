@@ -17,6 +17,9 @@ export type TheaterEventMap = {
   'meeting:approach-room': void;
   'meeting:leave-room': void;
   'character:highlight': { employeeId: string };
+  // M1 v4.11 决策记忆
+  'meeting:escalated': { meetingId: string; summonedEmployeeId: string };
+  'decision:recorded': { precedentId: string; meetingId: string };
 };
 
 export type AgentState = 'idle' | 'working' | 'discussing' | 'overloaded';

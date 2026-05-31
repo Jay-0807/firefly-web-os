@@ -3,10 +3,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTheaterStore } from '@/lib/theater/store';
 import { getTheaterBus } from '@/lib/theater/bus';
-import { Send, Users } from 'lucide-react';
+import { Send, Users, Sparkles } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { api } from '@/lib/api-client';
 import { humanizeError } from '@/lib/errors';
+import { TOPIC_TEMPLATES, type TopicTemplate } from '@/lib/theater/topic-schema';
 
 /**
  * 召开会议输入条 — 底部 bar 形式（与 DialogueBox 同样式）。
@@ -61,8 +62,8 @@ export function MeetingTopicBar() {
     return () => window.removeEventListener('keydown', onKey);
   }, [open]);
 
-  const submit = async () => {
-    const text = topic.trim();
+  const submit = async (template?: TopicTemplate) => {
+    const text = (template?.title ?? topic).trim();
     if (text.length < 3 || text.length > 100) {
       setError('议题需要 3-100 字');
       return;
@@ -70,7 +71,8 @@ export function MeetingTopicBar() {
     setSubmitting(true);
     setError(null);
     try {
-      const data = await api.post<MeetingStartResponse>('/api/theater/meeting', { topic: text });
+      const reqBody = template ? { topic: text, templateId: template.id } : { topic: text };
+      const data = await api.post<MeetingStartResponse>('/api/theater/meeting', reqBody);
       const meetingId = data.meetingId;
       const apiPicked = data.selectedParticipants.map((p) => p.employeeId);
 
@@ -82,18 +84,23 @@ export function MeetingTopicBar() {
         transcript: [],
         reportArtifactId: null,
         report: null,
+        escalation: null,
       });
 
-      // 视觉召集：所有非-CEO 员工（最多 8 张椅子）
-      const allOtherIds = Object.values(employees)
-        .map((e) => e.id)
-        .filter((id) => id !== viewer?.employeeId)
-        .slice(0, 8);
+      // 视觉召集:始终跟后端返回的真实参与者一致(避免"视觉 8 人 / 实际 1 人"的不一致)
+      // 如果 apiPicked 为空(理论上不会,后端 NO_PARTICIPANTS 已经报错),兜底用全员
+      const visualIds =
+        apiPicked.length > 0
+          ? apiPicked.slice(0, 8)
+          : Object.values(employees)
+              .map((e) => e.id)
+              .filter((id) => id !== viewer?.employeeId)
+              .slice(0, 8);
 
       const bus = getTheaterBus();
       bus.emit('meeting:gathering', {
         meetingId,
-        participantIds: allOtherIds,
+        participantIds: visualIds,
         topic: text,
       });
 
@@ -101,7 +108,7 @@ export function MeetingTopicBar() {
         id: `meeting-${Date.now()}`,
         fromEmployeeId: viewer?.employeeId ?? '',
         toEmployeeId: '',
-        text: `你召集了 ${allOtherIds.length} 位员工开会:${text}`,
+        text: `你召集了 ${visualIds.length} 位员工开会:${text}`,
         ts: new Date().toISOString(),
       });
 
@@ -121,8 +128,41 @@ export function MeetingTopicBar() {
         <Users size={28} color="var(--theater-accent)" />
       </div>
       <div className="theater-dialogue-content">
-        <div className="theater-dialogue-name">召开会议 — 输入议题</div>
-        <div style={{ display: 'flex', gap: 8, alignItems: 'flex-end', height: '100%' }}>
+        <div className="theater-dialogue-name">召开会议 — 选模板或输入议题</div>
+        <div
+          style={{
+            display: 'flex',
+            gap: 6,
+            flexWrap: 'wrap',
+            marginBottom: 6,
+            alignItems: 'center',
+          }}
+        >
+          <Sparkles size={12} color="var(--theater-accent)" />
+          {TOPIC_TEMPLATES.map((tpl) => (
+            <button
+              key={tpl.id}
+              type="button"
+              onClick={() => submit(tpl)}
+              disabled={submitting}
+              style={{
+                background: 'transparent',
+                color: 'var(--theater-accent)',
+                border: '1px solid var(--theater-border)',
+                borderRadius: 12,
+                padding: '2px 10px',
+                cursor: submitting ? 'wait' : 'pointer',
+                fontSize: 'var(--theater-text-xs)',
+                opacity: submitting ? 0.5 : 1,
+                whiteSpace: 'nowrap',
+              }}
+              title={tpl.initialQuestion}
+            >
+              {tpl.title}
+            </button>
+          ))}
+        </div>
+        <div style={{ display: 'flex', gap: 8, alignItems: 'flex-end' }}>
           <textarea
             ref={inputRef}
             value={topic}
@@ -133,7 +173,7 @@ export function MeetingTopicBar() {
                 submit();
               }
             }}
-            placeholder="例如：讨论双十一运营策略"
+            placeholder="或自定义议题:讨论双十一运营策略"
             maxLength={100}
             style={{
               flex: 1,
@@ -151,7 +191,7 @@ export function MeetingTopicBar() {
           />
           <button
             type="button"
-            onClick={submit}
+            onClick={() => submit()}
             disabled={submitting || topic.trim().length < 3}
             style={{
               background: 'var(--theater-accent)',

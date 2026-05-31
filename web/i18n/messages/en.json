@@ -1,4 +1,8 @@
 {
+  "metadata": {
+    "title": "Firefly · Collaborative AI OS",
+    "description": "Every employee gets an AI representative. The representatives collaborate so humans don't have to."
+  },
   "common": {
     "appName": "Firefly",
     "signIn": "Sign in",
